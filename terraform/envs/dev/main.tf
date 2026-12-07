@@ -69,11 +69,13 @@ module "gke" {
   source = "../../modules/gke"
   count  = var.enable_gke ? 1 : 0
 
-  name           = "${local.name_prefix}-gke"
-  zone           = var.zone
-  environment    = "dev"
-  network_id     = module.network.network_id
-  subnetwork_id  = module.network.subnetwork_id
+  name          = "${local.name_prefix}-gke"
+  zone          = var.zone
+  environment   = "dev"
+  network_id    = module.network.network_id
+  subnetwork_id = module.network.subnetwork_id
+  # Class 8: enough memory for the model and Prometheus/Grafana.
+  machine_type   = "e2-standard-2"
   max_node_count = 2
 }
 
