@@ -1,0 +1,40 @@
+{
+  "created_at_utc": "2026-12-14T01:32:46.416081+00:00",
+  "source_commit": "0643318858ce7c87292bd59820b459e12a13d009",
+  "dataset_fingerprint": "9885559c1f802465ea718ddca313ad32cf5d7c7fc52d001d86b8cd52ff3b73e3",
+  "evaluation_protocol": "braatz-exploratory-60-20-20-purged-v1",
+  "models": [
+    "always_normal",
+    "pca",
+    "logistic",
+    "random_forest",
+    "lightgbm",
+    "lightgbm_window"
+  ],
+  "persistence": 3,
+  "hyperparameter_search": false,
+  "code_sha256": {
+    "__init__.py": "fd60689ff595bbb64c9061217723e11da3676cdd4560ad85f5c259130a600b52",
+    "__main__.py": "f96143b7c5fb8b722303a09145d8548c7c212e0216197ca4d0386dd09ca14cbf",
+    "data.py": "bfc769c0240a610b70fef2a3de0decac39e19eeb30d683bf58b89511e5224546",
+    "features.py": "e813d53cf0138b44474ce6b35295636c4ce0974229e8298d5cdf3d88f6696038",
+    "metrics.py": "a6c3a0d5582873ce633fa4df3465edc1f2402920a82935b684010c55aec33281",
+    "pca.py": "7017a918942391b96b7cb9f60f79ab6978d35daee2e524ee70768048b34d3ab9",
+    "telemetry.py": "66748903f9644bf1737cb61ec5d8ddcdd9e18f50bc90d52c4254326dd29e8169",
+    "uncertainty.py": "891400757a067cfdf365039c9e4e32b62f834c30c02b84b03d7593d5f7008282"
+  },
+  "versions": {
+    "numpy": "2.1.3",
+    "pandas": "2.2.3",
+    "scipy": "1.14.1",
+    "scikit-learn": "1.5.2",
+    "lightgbm": "4.6.0",
+    "joblib": "1.4.2"
+  },
+  "limitations": [
+    "One training run per condition; temporal validation is not independent-run validation",
+    "Braatz test was already explored in the Course 1 notebook; this is not a fresh final holdout",
+    "Counts are simulated samples every 3 minutes, not HTTP request durations",
+    "No deployment or automatic promotion performed"
+  ]
+}

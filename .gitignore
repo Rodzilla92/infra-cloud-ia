@@ -13,6 +13,9 @@ contracts/out/
 contracts/cache/
 contracts/broadcast/
 .env
+.env.*
+!.env.example
+gha-creds-*.json
 tfplan
 backend.hcl
 # Lock files differ between Terraform and OpenTofu (different registries);
@@ -20,3 +23,6 @@ backend.hcl
 .terraform.lock.hcl
 # Class 1 bind-mount data dir (docker run -v "$PWD/datos:/data").
 datos/
+# TEP: public source data is downloaded reproducibly; large/private artifacts stay local.
+/tep/data/
+/tep/results/

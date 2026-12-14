@@ -1,0 +1,28 @@
+# Prometheus rules: do not load until the exporter and durable alarm semantics exist.
+# notifications require Alertmanager or equivalent Grafana-managed alert routing.
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: tep-alerts
+  namespace: observability
+  labels:
+    release: kube-prom
+spec:
+  groups:
+    - name: tep
+      rules:
+        - alert: TEPConfirmedFault
+          expr: max by (plant_id) (tep_plant_alarm_active and on (job, instance) (up == 1)) == 1
+          for: 0m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Falla confirmada en {{ $labels.plant_id }}'
+            description: 'La aplicación confirmó N lecturas únicas y ordenadas; N no se cuenta en Prometheus.'
+        - alert: TEPApiTargetDown
+          expr: up{namespace="tep", service="tep-api"} == 0
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: 'Prometheus no puede consultar el endpoint de métricas TEP'

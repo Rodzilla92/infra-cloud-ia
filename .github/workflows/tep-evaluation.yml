@@ -1,0 +1,23 @@
+name: tep-evaluation
+
+on:
+  pull_request:
+    paths: ['tep/**', 'observability/tep/**', '.github/workflows/tep-evaluation.yml']
+  push:
+    branches: [main]
+    paths: ['tep/**', 'observability/tep/**', '.github/workflows/tep-evaluation.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: '3.12'
+      - name: Test TEP evaluation (synthetic data, no cloud access)
+        working-directory: tep
+        run: uv run --python 3.12 --with-requirements requirements-dev.txt pytest -q

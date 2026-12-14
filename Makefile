@@ -25,6 +25,17 @@ TF_ROOTS      := envs/dev envs/prod modules/network modules/vm modules/artifact-
 PYTEST        := uv run --python $(PYTHON) --with-requirements requirements.txt --with pytest --with httpx pytest -q
 
 .DEFAULT_GOAL := help
+.PHONY: test-tep tep-data tep-evaluate
+
+test-tep: ## TEP role A unit tests (synthetic data, no cloud)
+	cd tep && uv run --python $(PYTHON) --with-requirements requirements-dev.txt pytest -q
+
+tep-data: ## download and verify pinned public Braatz files locally
+	cd tep && uv run --python $(PYTHON) --with-requirements requirements.txt python -m tep_eval download
+
+tep-evaluate: ## exploratory TEP comparison; writes ignored tep/results/
+	cd tep && OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run --python $(PYTHON) --with-requirements requirements.txt python -m tep_eval evaluate
+
 .PHONY: help doctor test test-app test-model test-pow test-exporter test-contracts \
         build build-app build-model build-pow build-exporter \
         compose-up compose-down compose-reset compose-anvil-up compose-anvil-down compose-anvil-reset \

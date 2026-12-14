@@ -1,5 +1,11 @@
 # infra-cloud-template
 
+## Trabajo Final — Grupo 3
+
+El desarrollo de detección de fallas TEP y la primera contribución de datos,
+evaluación y observabilidad están documentados en [docs/tf/README.md](docs/tf/README.md).
+Los servicios de los laboratorios que siguen abajo se conservan como referencia.
+
 Repo template de la cátedra (2026). Trae el **servicio patrón** y todo lo que
 hace falta para llevarlo de tu laptop a producción a lo largo de las 8 clases:
 contenedores, IaC, CI/CD, Kubernetes y observabilidad. Cada estudiante lo

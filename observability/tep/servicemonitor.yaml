@@ -1,0 +1,17 @@
+# Integration template. Apply ONLY after the API owner implements the metric contract.
+# Expected Service: namespace tep, label app.kubernetes.io/name=tep-api, port name http.
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: tep-api
+  namespace: observability
+spec:
+  namespaceSelector:
+    matchNames: [tep]
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: tep-api
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 15s

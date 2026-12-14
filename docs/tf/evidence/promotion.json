@@ -1,0 +1,17 @@
+{
+  "comparison": "lightgbm -> lightgbm_window",
+  "partition": "validation",
+  "uncertainty": {
+    "eligible_for_promotion": false,
+    "reason": "insufficient_independent_runs",
+    "normal_runs": 1,
+    "faulty_runs": 21
+  },
+  "decision": {
+    "promote": false,
+    "reason": "criteria_not_met",
+    "f1_gain": -0.05876319022181453,
+    "false_alarm_increase_per_100h": -43.95604395604395,
+    "note": "Human review and traceable new training data remain required; no automatic deployment"
+  }
+}
